@@ -16,27 +16,27 @@ model Figure_Full_Rxmodule "Reference basic-profile test model for tuning PID. C
   // -------------------------------------------------------------------------
 
   model ControlSystem_PID "PID control system connected through sensor and actuator buses"
-    ThermoPower.customModel.Interfaces.SensorBus sensorBus annotation(
+    ThermoPower_HTGR.customModel.Interfaces.SensorBus sensorBus annotation(
       Placement(transformation(origin = {-90, 0}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}})));
-    ThermoPower.customModel.Interfaces.ActuatorBus actuatorBus annotation(
+    ThermoPower_HTGR.customModel.Interfaces.ActuatorBus actuatorBus annotation(
       Placement(transformation(origin = {90, 0}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}})));
     Modelica.Blocks.Sources.Constant signal_constant(k = 1) annotation(
       Placement(transformation(origin = {-70, 82}, extent = {{-8, -8}, {8, 8}})));
-    ThermoPower.customModel.Blocks.LimPID_Tinit PID_reactivity(Ti = 50, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 0.5, u_m_nom = 1023, useInitTime = false, xi_start = 0/0.003, yMax = 50e-3, yMin = -50e-3, y_start = 0) annotation(
+    ThermoPower_HTGR.customModel.Blocks.LimPID_Tinit PID_reactivity(Ti = 50, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 0.5, u_m_nom = 1023, useInitTime = false, xi_start = 0/0.003, yMax = 50e-3, yMin = -50e-3, y_start = 0) annotation(
       Placement(transformation(origin = {-20, 60}, extent = {{-10, -10}, {10, 10}})));
-    ThermoPower.customModel.Blocks.LimPID_Tinit PID_blower(Ti = 35, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 1.5, u_m_nom = 14.3e6, useInitTime = false, xi_start = 1/1.5, yMax = 1.2, yMin = 0.1, y_start = 1) annotation(
+    ThermoPower_HTGR.customModel.Blocks.LimPID_Tinit PID_blower(Ti = 35, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 1.5, u_m_nom = 14.3e6, useInitTime = false, xi_start = 1/1.5, yMax = 1.2, yMin = 0.1, y_start = 1) annotation(
       Placement(transformation(origin = {-20, 30}, extent = {{-10, -10}, {10, 10}})));
     Modelica.Blocks.Math.Gain Gain_blower(k = 1800) annotation(
       Placement(transformation(origin = {25, 30}, extent = {{-8, -8}, {8, 8}})));
-    ThermoPower.customModel.Blocks.LimPID_Tinit PID_fwpp(Ti = 35, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 1.5, u_s_nom = 823, useInitTime = false, xi_start = 1/1.5, yMax = 1.2, yMin = 0.1, y_start = 1) annotation(
+    ThermoPower_HTGR.customModel.Blocks.LimPID_Tinit PID_fwpp(Ti = 35, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 1.5, u_s_nom = 823, useInitTime = false, xi_start = 1/1.5, yMax = 1.2, yMin = 0.1, y_start = 1) annotation(
       Placement(transformation(origin = {-20, 0}, extent = {{-10, -10}, {10, 10}})));
     Modelica.Blocks.Math.Gain Gain_fwpp(k = 1800) annotation(
       Placement(transformation(origin = {25, 0}, extent = {{-8, -8}, {8, 8}})));
-    ThermoPower.customModel.Blocks.LimPID_Tinit PID_cdpp(Ti = 50, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 3.4, u_m_nom = 0.85, useInitTime = false, xi_start = 1/3.4, yMax = 1.2, yMin = 0.1, y_start = 1) annotation(
+    ThermoPower_HTGR.customModel.Blocks.LimPID_Tinit PID_cdpp(Ti = 50, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 3.4, u_m_nom = 0.85, useInitTime = false, xi_start = 1/3.4, yMax = 1.2, yMin = 0.1, y_start = 1) annotation(
       Placement(transformation(origin = {-20, -30}, extent = {{-10, -10}, {10, 10}})));
     Modelica.Blocks.Math.Gain Gain_cdpp(k = 1800) annotation(
       Placement(transformation(origin = {25, -30}, extent = {{-8, -8}, {8, 8}})));
-    ThermoPower.customModel.Blocks.LimPID_Tinit PID_valve(Ti = 30, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 75, u_m_nom = 60, useInitTime = false, xi_start = 0.85/75, yMax = 1, yMin = 0.05, y_start = 1) annotation(
+    ThermoPower_HTGR.customModel.Blocks.LimPID_Tinit PID_valve(Ti = 30, controllerType = Modelica.Blocks.Types.SimpleController.PI, initType = Modelica.Blocks.Types.InitPID.InitialState, k = 75, u_m_nom = 60, useInitTime = false, xi_start = 0.85/75, yMax = 1, yMin = 0.05, y_start = 1) annotation(
       Placement(transformation(origin = {-20, -60}, extent = {{-10, -10}, {10, 10}})));
     Modelica.Blocks.Continuous.Derivative RhoDerivative(T = 0.1, initType = Modelica.Blocks.Types.Init.InitialState) annotation(
       Placement(transformation(origin = {-354, 172}, extent = {{10, -10}, {-10, 10}}, rotation = -0)));
@@ -109,7 +109,7 @@ model ReactorCore
   // ============================================================
 
   // Helium inlet - TOP
-  ThermoPower.Gas.FlangeA inlet(
+  ThermoPower_HTGR.Gas.FlangeA inlet(
     redeclare package Medium = Medium)
     annotation(
       Placement(
@@ -119,7 +119,7 @@ model ReactorCore
 
 
   // Helium outlet - BOTTOM
-  ThermoPower.Gas.FlangeB outlet(
+  ThermoPower_HTGR.Gas.FlangeB outlet(
     redeclare package Medium = Medium)
     annotation(
       Placement(
@@ -141,12 +141,12 @@ model ReactorCore
   // Core coolant channel
   // ============================================================
 
-  ThermoPower.Gas.Flow1DFV coreFlow(
+  ThermoPower_HTGR.Gas.Flow1DFV coreFlow(
     redeclare package Medium = Medium,
 
     A = 2e-4,
     Dhyd = 1.6e-2,
-    FFtype = ThermoPower.Choices.Flow1D.FFtypes.Colebrook,
+    FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Colebrook,
 
     L = 8,
     N = 21,
@@ -171,7 +171,7 @@ model ReactorCore
     DynamicMomentum = true,
 
     redeclare model HeatTransfer =
-      ThermoPower.Thermal.HeatTransferFV.DittusBoelter(
+      ThermoPower_HTGR.Thermal.HeatTransferFV.DittusBoelter(
         Re_min = 700))
 
     annotation(
@@ -272,80 +272,80 @@ end ReactorCore;
 
 
 
-  ThermoPower.Water.Flow1DFV2ph economizer_secondary(A = 0.0001337, Dhyd = 13.05e-3, DynamicMomentum = true, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Colebrook, FluidPhaseStart = ThermoPower.Choices.FluidPhase.FluidPhases.Liquid, redeclare model HeatTransfer = ThermoPower.Thermal.HeatTransferFV.DittusBoelter, L = 12.9, N = 10, Nt = 359, dpnom(displayUnit = "kPa") = 176000, e = 0.00015, hstartin = 856795, hstartout = 1559329, noInitialPressure = false, omega = 0.041, pstart(displayUnit = "MPa") = 1.45e7, wnf = 0.5, wnm = 0.1, wnom = 69.08, Kfc = 2) annotation(
+  ThermoPower_HTGR.Water.Flow1DFV2ph economizer_secondary(A = 0.0001337, Dhyd = 13.05e-3, DynamicMomentum = true, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Colebrook, FluidPhaseStart = ThermoPower_HTGR.Choices.FluidPhase.FluidPhases.Liquid, redeclare model HeatTransfer = ThermoPower_HTGR.Thermal.HeatTransferFV.DittusBoelter, L = 12.9, N = 10, Nt = 359, dpnom(displayUnit = "kPa") = 176000, e = 0.00015, hstartin = 856795, hstartout = 1559329, noInitialPressure = false, omega = 0.041, pstart(displayUnit = "MPa") = 1.45e7, wnf = 0.5, wnm = 0.1, wnom = 69.08, Kfc = 2) annotation(
     Placement(transformation(origin = {-144, -132}, extent = {{18, 18}, {-18, -18}}, rotation = -90)));
-  ThermoPower.Water.Flow1DFV2ph evaporator_secondary(A = 0.0001337, Dhyd = 13.05e-3, DynamicMomentum = true, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Colebrook, FluidPhaseStart = ThermoPower.Choices.FluidPhase.FluidPhases.TwoPhases, redeclare model HeatTransfer = ThermoPower.Thermal.HeatTransferFV.DittusBoelter, L = 10.2, N = 10, Nt = 359, dpnom(displayUnit = "kPa") = 143000, e = 0.00015, hstartin = 1575931, hstartout = 2611643, noInitialPressure = false, omega = 0.041, pstart(displayUnit = "MPa") = 1.44e7, wnf = 0.5, wnm = 0.1, wnom = 69.08, Kfc = 2) annotation(
+  ThermoPower_HTGR.Water.Flow1DFV2ph evaporator_secondary(A = 0.0001337, Dhyd = 13.05e-3, DynamicMomentum = true, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Colebrook, FluidPhaseStart = ThermoPower_HTGR.Choices.FluidPhase.FluidPhases.TwoPhases, redeclare model HeatTransfer = ThermoPower_HTGR.Thermal.HeatTransferFV.DittusBoelter, L = 10.2, N = 10, Nt = 359, dpnom(displayUnit = "kPa") = 143000, e = 0.00015, hstartin = 1575931, hstartout = 2611643, noInitialPressure = false, omega = 0.041, pstart(displayUnit = "MPa") = 1.44e7, wnf = 0.5, wnm = 0.1, wnom = 69.08, Kfc = 2) annotation(
     Placement(transformation(origin = {-144, -80}, extent = {{18, 18}, {-18, -18}}, rotation = -90)));
-  ThermoPower.Water.Flow1DFV2ph superheater_secondary(A = 0.0001337, Dhyd = 13.05e-3, DynamicMomentum = true, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Colebrook, FluidPhaseStart = ThermoPower.Choices.FluidPhase.FluidPhases.Steam, redeclare model HeatTransfer = ThermoPower.Thermal.HeatTransferFV.DittusBoelter, L = 6.9, N = 10, Nt = 359, dpnom(displayUnit = "kPa") = 9e4, e = 0.00015, hstartin = 2660669, hstartout = 3430465, noInitialPressure = false, omega = 0.041, pstart(displayUnit = "MPa") = 1.43e7, wnf = 0.5, wnm = 0.1, wnom = 69.08, Kfc = 2) annotation(
+  ThermoPower_HTGR.Water.Flow1DFV2ph superheater_secondary(A = 0.0001337, Dhyd = 13.05e-3, DynamicMomentum = true, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Colebrook, FluidPhaseStart = ThermoPower_HTGR.Choices.FluidPhase.FluidPhases.Steam, redeclare model HeatTransfer = ThermoPower_HTGR.Thermal.HeatTransferFV.DittusBoelter, L = 6.9, N = 10, Nt = 359, dpnom(displayUnit = "kPa") = 9e4, e = 0.00015, hstartin = 2660669, hstartout = 3430465, noInitialPressure = false, omega = 0.041, pstart(displayUnit = "MPa") = 1.43e7, wnf = 0.5, wnm = 0.1, wnom = 69.08, Kfc = 2) annotation(
     Placement(transformation(origin = {-144, -26}, extent = {{18, 18}, {-18, -18}}, rotation = -90)));
-  ThermoPower.Gas.Flow1DFV economizer_primary(A = 3.06, Dhyd = 19.05e-3, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Kfnom, redeclare model HeatTransfer = ThermoPower.customModel.Models.ZukauskasInLineHTC(pt_OD = 1.5), Kfnom = 27, L = 12.9, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 10, Nt = 1, Tstartbar = 650.15, dpnom = 1e5, e = 0.00015, omega = 21.457, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.1, wnm = 0.1, DynamicMomentum = true) annotation(
+  ThermoPower_HTGR.Gas.Flow1DFV economizer_primary(A = 3.06, Dhyd = 19.05e-3, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Kfnom, redeclare model HeatTransfer = ThermoPower_HTGR.customModel.Models.ZukauskasInLineHTC(pt_OD = 1.5), Kfnom = 27, L = 12.9, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 10, Nt = 1, Tstartbar = 650.15, dpnom = 1e5, e = 0.00015, omega = 21.457, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.1, wnm = 0.1, DynamicMomentum = true) annotation(
     Placement(transformation(origin = {-263, -133}, extent = {{-19, -19}, {19, 19}}, rotation = -90)));
-  ThermoPower.Gas.Flow1DFV evaporator_primary(A = 3.06, Dhyd = 19.05e-3, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Kfnom, redeclare model HeatTransfer = ThermoPower.customModel.Models.ZukauskasInLineHTC(pt_OD = 1.5), Kfnom = 27, L = 10.2, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 10, Nt = 1, Tstartbar = 770.15, dpnom = 1e5, e = 0.00015, omega = 21.457, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.1, wnm = 0.1, DynamicMomentum = true) annotation(
+  ThermoPower_HTGR.Gas.Flow1DFV evaporator_primary(A = 3.06, Dhyd = 19.05e-3, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Kfnom, redeclare model HeatTransfer = ThermoPower_HTGR.customModel.Models.ZukauskasInLineHTC(pt_OD = 1.5), Kfnom = 27, L = 10.2, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 10, Nt = 1, Tstartbar = 770.15, dpnom = 1e5, e = 0.00015, omega = 21.457, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.1, wnm = 0.1, DynamicMomentum = true) annotation(
     Placement(transformation(origin = {-263, -81}, extent = {{-19, -19}, {19, 19}}, rotation = -90)));
-  ThermoPower.Gas.Flow1DFV superheater_primary(A = 3.06, Dhyd = 19.05e-3, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Kfnom, redeclare model HeatTransfer = ThermoPower.customModel.Models.ZukauskasInLineHTC(pt_OD = 1.5), Kfnom = 27, L = 6.9, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 10, Nt = 1, Tstartbar = 1023.15, dpnom = 1e5, e = 0.00015, omega = 21.457, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.1, wnm = 0.1, DynamicMomentum = true) annotation(
+  ThermoPower_HTGR.Gas.Flow1DFV superheater_primary(A = 3.06, Dhyd = 19.05e-3, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Kfnom, redeclare model HeatTransfer = ThermoPower_HTGR.customModel.Models.ZukauskasInLineHTC(pt_OD = 1.5), Kfnom = 27, L = 6.9, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 10, Nt = 1, Tstartbar = 1023.15, dpnom = 1e5, e = 0.00015, omega = 21.457, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.1, wnm = 0.1, DynamicMomentum = true) annotation(
     Placement(transformation(origin = {-263, -27}, extent = {{-19, -19}, {19, 19}}, rotation = -90)));
-  ThermoPower.Thermal.MetalTubeFV lllllllll(L = 12.9, Nt = 359, Nw = 9, Tstartbar = 623.15, lambda = 22, rext = 19.05e-3/2, rhomcm = 4000000, rint = 13.05e-3/2) annotation(
+  ThermoPower_HTGR.Thermal.MetalTubeFV lllllllll(L = 12.9, Nt = 359, Nw = 9, Tstartbar = 623.15, lambda = 22, rext = 19.05e-3/2, rhomcm = 4000000, rint = 13.05e-3/2) annotation(
     Placement(transformation(origin = {-182, -132}, extent = {{-18, -18}, {18, 18}}, rotation = -90)));
-  ThermoPower.Thermal.CounterCurrentFV counterCurrentFV(Nw = 9) annotation(
+  ThermoPower_HTGR.Thermal.CounterCurrentFV counterCurrentFV(Nw = 9) annotation(
     Placement(transformation(origin = {-222.886, -131.949}, extent = {{-18.9487, -22.2286}, {18.9487, 22.2286}}, rotation = -90)));
-  ThermoPower.Thermal.MetalTubeFV lllllll(L = 10.2, Nt = 359, Nw = 9, Tstartbar = 723.15, lambda = 22, rext = 19.05e-3/2, rhomcm = 4000000, rint = 13.05e-3/2) annotation(
+  ThermoPower_HTGR.Thermal.MetalTubeFV lllllll(L = 10.2, Nt = 359, Nw = 9, Tstartbar = 723.15, lambda = 22, rext = 19.05e-3/2, rhomcm = 4000000, rint = 13.05e-3/2) annotation(
     Placement(transformation(origin = {-182, -80}, extent = {{-18, -18}, {18, 18}}, rotation = -90)));
-  ThermoPower.Thermal.CounterCurrentFV counterCurrentFV1(Nw = 9) annotation(
+  ThermoPower_HTGR.Thermal.CounterCurrentFV counterCurrentFV1(Nw = 9) annotation(
     Placement(transformation(origin = {-223, -80.102}, extent = {{-19.102, -24}, {19.102, 24}}, rotation = -90)));
-  ThermoPower.Thermal.MetalTubeFV llllll(L = 6.9, Nt = 359, Nw = 9, Tstartbar = 873.15, lambda = 22, rext = 19.05e-3/2, rhomcm = 4000000, rint = 13.05e-3/2) annotation(
+  ThermoPower_HTGR.Thermal.MetalTubeFV llllll(L = 6.9, Nt = 359, Nw = 9, Tstartbar = 873.15, lambda = 22, rext = 19.05e-3/2, rhomcm = 4000000, rint = 13.05e-3/2) annotation(
     Placement(transformation(origin = {-182, -26}, extent = {{-18, -18}, {18, 18}}, rotation = -90)));
-  ThermoPower.Thermal.CounterCurrentFV counterCurrentFV2(Nw = 9) annotation(
+  ThermoPower_HTGR.Thermal.CounterCurrentFV counterCurrentFV2(Nw = 9) annotation(
     Placement(transformation(origin = {-222.41, -26.2989}, extent = {{-18.8682, -27.1201}, {18.8682, 27.1201}}, rotation = -90)));
-  ThermoPower.Electrical.Generator generator(Pnom(displayUnit = "MW") = 6.55e7, referenceGenerator = true, fstart = 60, Np = 1) annotation(
+  ThermoPower_HTGR.Electrical.Generator generator(Pnom(displayUnit = "MW") = 6.55e7, referenceGenerator = true, fstart = 60, Np = 1) annotation(
     Placement(transformation(origin = {172, -14}, extent = {{-14, -14}, {14, 14}})));
-  ThermoPower.Water.FlowSplit flowSplit annotation(
+  ThermoPower_HTGR.Water.FlowSplit flowSplit annotation(
     Placement(transformation(origin = {46, 20}, extent = {{-10, 10}, {10, -10}}, rotation = -90)));
-  ThermoPower.Water.Pump CdPump(dp0(displayUnit = "MPa") = 1.41e6, redeclare function efficiencyCharacteristic = ThermoPower.Functions.PumpCharacteristics.constantEfficiency(eta_nom = 0.85), redeclare function flowCharacteristic = ThermoPower.Functions.PumpCharacteristics.quadraticFlow(head_nom = {300.72743947238007, 146.23388533741434, 105.87333298428797}, q_nom = {0, 0.054870609296703905, 0.07133179208571508}), hstart = 193516, n0 = 1800, rho0(displayUnit = "kg/m3") = 983.13, w0 = 54.008, use_in_n = true) annotation(
+  ThermoPower_HTGR.Water.Pump CdPump(dp0(displayUnit = "MPa") = 1.41e6, redeclare function efficiencyCharacteristic = ThermoPower_HTGR.Functions.PumpCharacteristics.constantEfficiency(eta_nom = 0.85), redeclare function flowCharacteristic = ThermoPower_HTGR.Functions.PumpCharacteristics.quadraticFlow(head_nom = {300.72743947238007, 146.23388533741434, 105.87333298428797}, q_nom = {0, 0.054870609296703905, 0.07133179208571508}), hstart = 193516, n0 = 1800, rho0(displayUnit = "kg/m3") = 983.13, w0 = 54.008, use_in_n = true) annotation(
     Placement(transformation(origin = {139, -169}, extent = {{17, -17}, {-17, 17}})));
-  ThermoPower.Water.Pump FwPump(dp0(displayUnit = "MPa") = 1.3312e7, redeclare function efficiencyCharacteristic = ThermoPower.Functions.PumpCharacteristics.constantEfficiency(eta_nom = 0.85), redeclare function flowCharacteristic = ThermoPower.Functions.PumpCharacteristics.quadraticFlow(head_nom = {3085.5366742612923, 1561.0976244723518, 1130.2346801179826}, q_nom = {0, 0.07947880436649801, 0.10332244567644742}), hstart = 856795, n0 = 1800, rho0(displayUnit = "kg/m3") = 869.24, w0 = 69.08, use_in_n = true) annotation(
+  ThermoPower_HTGR.Water.Pump FwPump(dp0(displayUnit = "MPa") = 1.3312e7, redeclare function efficiencyCharacteristic = ThermoPower_HTGR.Functions.PumpCharacteristics.constantEfficiency(eta_nom = 0.85), redeclare function flowCharacteristic = ThermoPower_HTGR.Functions.PumpCharacteristics.quadraticFlow(head_nom = {3085.5366742612923, 1561.0976244723518, 1130.2346801179826}, q_nom = {0, 0.07947880436649801, 0.10332244567644742}), hstart = 856795, n0 = 1800, rho0(displayUnit = "kg/m3") = 869.24, w0 = 69.08, use_in_n = true) annotation(
     Placement(transformation(origin = {-59, -187}, extent = {{17, -17}, {-17, 17}})));
-  ThermoPower.Gas.Flow1DFV hotDuct(A = 0.78, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Kfnom, L = 5, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 5, Nt = 1, Tstartbar = 1023.15, dpnom(displayUnit = "Pa") = 3000, e = 0.00015, omega = 1*3.14, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.5, wnm = 0.1, Dhyd = 1, Kfnom = 2, DynamicMomentum = true) annotation(
+  ThermoPower_HTGR.Gas.Flow1DFV hotDuct(A = 0.78, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Kfnom, L = 5, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 5, Nt = 1, Tstartbar = 1023.15, dpnom(displayUnit = "Pa") = 3000, e = 0.00015, omega = 1*3.14, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.5, wnm = 0.1, Dhyd = 1, Kfnom = 2, DynamicMomentum = true) annotation(
     Placement(transformation(origin = {-445, -93}, extent = {{-19, -19}, {19, 19}})));
-  ThermoPower.Gas.Flow1DFV coldDuct(A = 0.78, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Kfnom, L = 5, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 5, Nt = 1, Tstartbar = 598.15, dpnom(displayUnit = "Pa") = 3000, e = 0.00015, omega = 0.41*3.14, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.5, wnm = 0.1, Dhyd = 0.41, Kfnom = 2, noInitialPressure = true, DynamicMomentum = true) annotation(
+  ThermoPower_HTGR.Gas.Flow1DFV coldDuct(A = 0.78, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Kfnom, L = 5, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 5, Nt = 1, Tstartbar = 598.15, dpnom(displayUnit = "Pa") = 3000, e = 0.00015, omega = 0.41*3.14, pstart(displayUnit = "MPa") = 6e6, wnom = 81.6, wnf = 0.5, wnm = 0.1, Dhyd = 0.41, Kfnom = 2, noInitialPressure = true, DynamicMomentum = true) annotation(
     Placement(transformation(origin = {-445, -143}, extent = {{19, -19}, {-19, 19}})));
-  ThermoPower.customModel.Models.Fan Blower(redeclare function efficiencyCharacteristic = ThermoPower.Functions.PumpCharacteristics.constantEfficiency(eta_nom = 0.85), rho0(displayUnit = "kg/m3") = 4.77, n0 = 1800, w0 = 81.6, dp0(displayUnit = "Pa") = 1.8e5, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, redeclare function flowCharacteristic = ThermoPower.Functions.FanCharacteristics.quadraticFlow(H_nom = {64854.44254405128, 37753.17324575091, 27333.29742992366}, q_nom = {0, 17.11477187140708, 22.249203432829205}), use_in_n = true) annotation(
+  ThermoPower_HTGR.customModel.Models.Fan Blower(redeclare function efficiencyCharacteristic = ThermoPower_HTGR.Functions.PumpCharacteristics.constantEfficiency(eta_nom = 0.85), rho0(displayUnit = "kg/m3") = 4.77, n0 = 1800, w0 = 81.6, dp0(displayUnit = "Pa") = 1.8e5, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, redeclare function flowCharacteristic = ThermoPower_HTGR.Functions.FanCharacteristics.quadraticFlow(H_nom = {64854.44254405128, 37753.17324575091, 27333.29742992366}, q_nom = {0, 17.11477187140708, 22.249203432829205}), use_in_n = true) annotation(
     Placement(transformation(origin = {-359, -175}, extent = {{17, -17}, {-17, 17}})));
-  ThermoPower.Gas.Header lowerPlenum(redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, Tmstart = 598.15, V = 62.59, pstart(displayUnit = "MPa") = 6e6, Tstart = 598.15) annotation(
+  ThermoPower_HTGR.Gas.Header lowerPlenum(redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, Tmstart = 598.15, V = 62.59, pstart(displayUnit = "MPa") = 6e6, Tstart = 598.15) annotation(
     Placement(transformation(origin = {-574, -156}, extent = {{22, -22}, {-22, 22}})));
-  ThermoPower.Gas.Header upperPlenum(redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, Tmstart = 598.15, Tstart = 598.15, V = 53.88, pstart(displayUnit = "MPa") = 6e6) annotation(
+  ThermoPower_HTGR.Gas.Header upperPlenum(redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, Tmstart = 598.15, Tstart = 598.15, V = 53.88, pstart(displayUnit = "MPa") = 6e6) annotation(
     Placement(transformation(origin = {-576, 56}, extent = {{-22, -22}, {22, 22}})));
-  ThermoPower.Water.ValveVap xxxx(CvData = ThermoPower.Choices.Valve.CvTypes.OpPoint, useThetaInput = true, theta_fix = 0.85, pnom(displayUnit = "Pa") = 1.43e7, dpnom(displayUnit = "Pa") = 5e5, wnom = 69.08, rhonom(displayUnit = "kg/m3") = 41.35, thetanom = 0.85, redeclare function FlowChar = ThermoPower.Functions.ValveCharacteristics.quadratic) annotation(
+  ThermoPower_HTGR.Water.ValveVap xxxx(CvData = ThermoPower_HTGR.Choices.Valve.CvTypes.OpPoint, useThetaInput = true, theta_fix = 0.85, pnom(displayUnit = "Pa") = 1.43e7, dpnom(displayUnit = "Pa") = 5e5, wnom = 69.08, rhonom(displayUnit = "kg/m3") = 41.35, thetanom = 0.85, redeclare function FlowChar = ThermoPower_HTGR.Functions.ValveCharacteristics.quadratic) annotation(
     Placement(transformation(origin = {-84, 2}, extent = {{-8, -8}, {8, 8}})));
-  ThermoPower.Water.ValveVap valve_extraction(CvData = ThermoPower.Choices.Valve.CvTypes.OpPoint, dpnom(displayUnit = "Pa") = 143000, pnom(displayUnit = "Pa") = 1.573e6, rhonom(displayUnit = "kg/m3") = 6.719, theta_fix = 0.5, thetanom = 0.5, useThetaInput = false, wnom = 15.079, redeclare function FlowChar = ThermoPower.Functions.ValveCharacteristics.quadratic) annotation(
+  ThermoPower_HTGR.Water.ValveVap valve_extraction(CvData = ThermoPower_HTGR.Choices.Valve.CvTypes.OpPoint, dpnom(displayUnit = "Pa") = 143000, pnom(displayUnit = "Pa") = 1.573e6, rhonom(displayUnit = "kg/m3") = 6.719, theta_fix = 0.5, thetanom = 0.5, useThetaInput = false, wnom = 15.079, redeclare function FlowChar = ThermoPower_HTGR.Functions.ValveCharacteristics.quadratic) annotation(
     Placement(transformation(origin = {42, -78}, extent = {{-8, 8}, {8, -8}}, rotation = 270)));
-  ThermoPower.Gas.SensT1 l(redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He) annotation(
+  ThermoPower_HTGR.Gas.SensT1 l(redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He) annotation(
     Placement(transformation(origin = {-263, 53}, extent = {{-17, -17}, {17, 17}})));
-  ThermoPower.Water.SensP lll annotation(
+  ThermoPower_HTGR.Water.SensP lll annotation(
     Placement(transformation(origin = {-144, 54}, extent = {{16, -16}, {-16, 16}})));
-  ThermoPower.Water.SensT1 lllll annotation(
+  ThermoPower_HTGR.Water.SensT1 lllll annotation(
     Placement(transformation(origin = {-99, 53}, extent = {{17, -17}, {-17, 17}})));
-  ThermoPower.customModel.Models.Deaerator Deaerator(V = 25, pstart(displayUnit = "MPa") = 1.43e6) annotation(
+  ThermoPower_HTGR.customModel.Models.Deaerator Deaerator(V = 25, pstart(displayUnit = "MPa") = 1.43e6) annotation(
     Placement(transformation(origin = {15, -133}, extent = {{15, -15}, {-15, 15}})));
-  ThermoPower.customModel.Models.SteamTurbineStodolaEta HPTB(Kt = 0.00296, PRstart = 8.773, eta_iso_nom = 0.85, pnom(displayUnit = "MPa") = 1.38e7, useMflowCorrection = true, useWetnessCorrection = true, wnom = 69.08) annotation(
+  ThermoPower_HTGR.customModel.Models.SteamTurbineStodolaEta HPTB(Kt = 0.00296, PRstart = 8.773, eta_iso_nom = 0.85, pnom(displayUnit = "MPa") = 1.38e7, useMflowCorrection = true, useWetnessCorrection = true, wnom = 69.08) annotation(
     Placement(transformation(origin = {-4, -14}, extent = {{-20, -20}, {20, 20}})));
-  ThermoPower.customModel.Models.SteamTurbineStodolaEta LPTB(Kt = 0.01661, PRstart = 78.65, eta_iso_nom = 0.85, pnom(displayUnit = "MPa") = 1.573e6, useMflowCorrection = true, useWetnessCorrection = true, wnom = 54.008) annotation(
+  ThermoPower_HTGR.customModel.Models.SteamTurbineStodolaEta LPTB(Kt = 0.01661, PRstart = 78.65, eta_iso_nom = 0.85, pnom(displayUnit = "MPa") = 1.573e6, useMflowCorrection = true, useWetnessCorrection = true, wnom = 54.008) annotation(
     Placement(transformation(origin = {82, -14}, extent = {{-20, -20}, {20, 20}})));
-  ThermoPower.customModel.Models.Grid_v grid_v(Pgrid(displayUnit = "W") = 65.5e6, pset_const = 65.5e6, use_in_pset = true) annotation(
+  ThermoPower_HTGR.customModel.Models.Grid_v grid_v(Pgrid(displayUnit = "W") = 65.5e6, pset_const = 65.5e6, use_in_pset = true) annotation(
     Placement(transformation(origin = {280, -14}, extent = {{-18, -18}, {18, 18}})));
-  ThermoPower.Electrical.FrequencySensor xxx annotation(
+  ThermoPower_HTGR.Electrical.FrequencySensor xxx annotation(
     Placement(transformation(origin = {231, 37}, extent = {{-11, -11}, {11, 11}}, rotation = 90)));
-  ThermoPower.Gas.Flow1DFV riser(A = 3.74, Dhyd = 0.54, FFtype = ThermoPower.Choices.Flow1D.FFtypes.Kfnom, Kfnom = 2, L = 8, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 5, Nt = 1, Tstartbar = 598.15, dpnom(displayUnit = "Pa") = 3000, e = 0.00015, omega = 0.54*3.14, pstart(displayUnit = "MPa") = 6e6, wnf = 0.5, wnm = 0.1, wnom = 81.6, noInitialPressure = true, DynamicMomentum = true) annotation(
+  ThermoPower_HTGR.Gas.Flow1DFV riser(A = 3.74, Dhyd = 0.54, FFtype = ThermoPower_HTGR.Choices.Flow1D.FFtypes.Kfnom, Kfnom = 2, L = 8, redeclare package Medium = Modelica.Media.IdealGases.SingleGases.He, N = 5, Nt = 1, Tstartbar = 598.15, dpnom(displayUnit = "Pa") = 3000, e = 0.00015, omega = 0.54*3.14, pstart(displayUnit = "MPa") = 6e6, wnf = 0.5, wnm = 0.1, wnom = 81.6, noInitialPressure = true, DynamicMomentum = true) annotation(
     Placement(transformation(origin = {-625, -55}, extent = {{19, 19}, {-19, -19}}, rotation = -90)));
-  ThermoPower.customModel.Models.Condenser_ACC lllllllllllllll(cm = 500, condExchSurface = 4802.84, condNomFlowRate = 54.008, condNomPressure(displayUnit = "kPa") = 2e4, condVol = 26.415, coolExchSurface = 105837, coolNomFlowRate = 7433.86, coolNomPressure = 1e5, coolVol = 4157, gamma_cond = 15e3, gamma_cool = 42, metalVol = 141, pstart_cond(displayUnit = "kPa") = 2e4, rhoMetal(displayUnit = "kg/m3") = 8000) annotation(
+  ThermoPower_HTGR.customModel.Models.Condenser_ACC lllllllllllllll(cm = 500, condExchSurface = 4802.84, condNomFlowRate = 54.008, condNomPressure(displayUnit = "kPa") = 2e4, condVol = 26.415, coolExchSurface = 105837, coolNomFlowRate = 7433.86, coolNomPressure = 1e5, coolVol = 4157, gamma_cond = 15e3, gamma_cool = 42, metalVol = 141, pstart_cond(displayUnit = "kPa") = 2e4, rhoMetal(displayUnit = "kg/m3") = 8000) annotation(
     Placement(transformation(origin = {183, -107}, extent = {{-15, -15}, {15, 15}})));
-  ThermoPower.Gas.SourceMassFlow xx(redeclare package Medium = Modelica.Media.Air.SimpleAir, T = 298.15, p0 = 1e5, w0 = 7433.86) annotation(
+  ThermoPower_HTGR.Gas.SourceMassFlow xx(redeclare package Medium = Modelica.Media.Air.SimpleAir, T = 298.15, p0 = 1e5, w0 = 7433.86) annotation(
     Placement(transformation(origin = {247, -133}, extent = {{13, -13}, {-13, 13}})));
-  ThermoPower.Gas.SinkPressure x(redeclare package Medium = Modelica.Media.Air.SimpleAir, T = 313.15, p0 = 1e5) annotation(
+  ThermoPower_HTGR.Gas.SinkPressure x(redeclare package Medium = Modelica.Media.Air.SimpleAir, T = 313.15, p0 = 1e5) annotation(
     Placement(transformation(origin = {247, -73}, extent = {{-13, -13}, {13, 13}})));
   // Sensor/actuator buses and nested controller wrapper
-  ThermoPower.customModel.Interfaces.SensorBus Sensors annotation(
+  ThermoPower_HTGR.customModel.Interfaces.SensorBus Sensors annotation(
     Placement(transformation(origin = {-203, 191}, extent = {{-21, -21}, {21, 21}}), iconTransformation(origin = {-200, 160}, extent = {{-10, -10}, {10, 10}})));
-  ThermoPower.customModel.Interfaces.ActuatorBus Actuators annotation(
+  ThermoPower_HTGR.customModel.Interfaces.ActuatorBus Actuators annotation(
     Placement(transformation(origin = {-321, 189}, extent = {{-21, -21}, {21, 21}}), iconTransformation(origin = {0, 160}, extent = {{-10, -10}, {10, 10}})));
   DataCenterLoadIcon dcLoad annotation(
     Placement(transformation(origin = {341, 37}, extent = {{23, -23}, {-23, 23}})));
